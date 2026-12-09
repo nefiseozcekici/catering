@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memnuniyet Formu - Firuz Catering</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { background: var(--bg); }
+    .gb-sayfa { max-width: 560px; margin: 0 auto; padding: 32px 16px 56px; }
+    .gb-ust { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .gb-ust img { width: 44px; height: 44px; border-radius: 10px; }
+    .gb-ust b { font-size: 18px; }
+  </style>
+</head>
+<body>
+<div class="gb-sayfa">
+  <div class="gb-ust"><img src="img/favicon-180.png" alt=""><b>Firuz Catering</b></div>
+  <div class="card"><div class="card-body" id="icerik"><div class="muted">Yükleniyor...</div></div></div>
+  <p class="muted" style="font-size:12px;margin-top:16px">Fatih, 1203. Sk. No:20/A, 35410 Gaziemir/İzmir</p>
+</div>
+<script>
+  const $ = (s) => document.querySelector(s);
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const token = new URLSearchParams(location.search).get('t') || '';
+  const yol = '/api/acik/geri-bildirim/' + encodeURIComponent(token);
+  const mesaj = (baslik, metin) => { $('#icerik').innerHTML = `<h2 style="margin:0 0 8px">${esc(baslik)}</h2><p style="margin:0;color:var(--ink-2)">${esc(metin)}</p>`; };
+  const satir = (ad, baslik, alt) => `<div class="rate-row"><div><div class="t">${baslik}</div><div class="s">${alt}</div></div>
+    <div class="seg">${[1, 2, 3, 4, 5].map((n) => `<input type="radio" name="${ad}" id="${ad}${n}" value="${n}" ${n === 1 ? 'required' : ''}><label for="${ad}${n}">${n}</label>`).join('')}</div></div>`;
+  (async () => {
+    const r = await fetch(yol); const d = await r.json().catch(() => ({}));
+    if (!r.ok) return mesaj('Bağlantı geçersiz', d.hata || 'Bu bağlantı açılamadı.');
+    if (d.verildi) return mesaj('Teşekkür ederiz', `#${d.siparis_id} numaralı sipariş için memnuniyet formunu daha önce doldurdunuz.`);
+    if (!d.teslim_edildi) return mesaj('Henüz teslim edilmedi', `#${d.siparis_id} numaralı sipariş teslim edildikten sonra bu formu doldurabilirsiniz.`);
+    $('#icerik').innerHTML = `<h2 style="margin:0 0 6px">Memnuniyet formu</h2>
+      <p class="muted" style="margin:0 0 16px">Merhaba ${esc(d.yetkili_kisi)}, #${d.siparis_id} numaralı siparişinizi 1 (çok kötü) ile 5 (çok iyi) arasında puanlayın.</p>
+      <form id="f">${satir('lezzet_puani', 'Yemeklerin lezzeti ve kalitesi', 'Tat, sıcaklık, sunum')}${satir('teslimat_puani', 'Teslimat', 'Zamanında ve eksiksiz teslim')}${satir('hizmet_puani', 'Genel hizmet', 'İletişim ve sipariş süreci')}
+        <div class="field" style="margin-top:14px"><label for="y">Yorumunuz (isteğe bağlı)</label><textarea id="y" name="yorum" rows="4" maxlength="1000" placeholder="Deneyiminizi bizimle paylaşın"></textarea></div>
+        <div class="err-msg" id="hata" hidden></div>
+        <button class="btn primary" type="submit" style="width:100%;margin-top:14px;padding:10px">Gönder</button></form>`;
+    $('#f').addEventListener('submit', async (e) => {
+      e.preventDefault(); const b = e.target.querySelector('button'); b.disabled = true; $('#hata').hidden = true;
+      const veri = Object.fromEntries(new FormData(e.target).entries());
+      const rr = await fetch(yol, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(veri) });
+      const dd = await rr.json().catch(() => ({}));
+      if (rr.ok) return mesaj('Teşekkür ederiz', 'Geri bildiriminiz bize ulaştı.');
+      $('#hata').textContent = dd.hata || 'Gönderilemedi'; $('#hata').hidden = false; b.disabled = false;
+    });
+  })();
+</script>
+</body>
+</html>

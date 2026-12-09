@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Firuz Catering - Yönetim</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/menukart.css">
+  <link rel="stylesheet" href="css/analiz.css">
+</head>
+<body>
+  <header class="topnav" id="sidebar">
+    <div class="tn-in">
+      <a class="brand" href="#/panel">
+        <img class="brand-logo" src="img/favicon-180.png" alt="">
+        <div><div class="brand-name">Firuz Catering</div><div class="brand-sub">Yönetim Paneli</div></div>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Menüyü aç">Menü</button>
+      <nav class="nav" id="nav" aria-label="Yönetim menüsü">
+        <a href="#/panel" data-route="panel">Panel</a>
+        <div class="nav-dd"><button type="button" class="nav-dd-t">Süreç</button><div class="nav-dd-m">
+          <a href="#/siparisler" data-route="siparisler">Siparişler</a>
+          <a href="#/tedarik" data-route="tedarik">Tedarik</a>
+          <a href="#/uretim" data-route="uretim">Üretim</a>
+          <a href="#/teslimat" data-route="teslimat">Teslimat</a>
+          <a href="#/geribildirim" data-route="geribildirim">Memnuniyet</a>
+        </div></div>
+        <a href="#/menuler" data-route="menuler">Aylık Menüler</a>
+        <div class="nav-dd"><button type="button" class="nav-dd-t">Kayıtlar</button><div class="nav-dd-m">
+          <a href="#/musteriler" data-route="musteriler">Müşteriler</a>
+          <a href="#/yemekler" data-route="yemekler">Menü ve Yemekler</a>
+          <a href="#/stok" data-route="stok">Hammadde Stoku</a>
+          <a href="#/eposta" data-route="eposta">E-posta Kayıtları</a>
+        </div></div>
+      </nav>
+      <div class="tn-right">
+        <span class="who" id="who"></span>
+        <button class="btn sm" id="cikis">Çıkış</button>
+      </div>
+    </div>
+  </header>
+  <h1 id="pageTitle" hidden>Panel</h1>
+
+  <div class="main">
+    <main class="content" id="view"></main>
+  </div>
+
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h2 id="modalTitle"></h2>
+        <button class="icon-btn" id="modalClose" aria-label="Kapat">Kapat</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+  <div class="toasts" id="toasts"></div>
+
+  <script src="js/common.js"></script>
+  <script src="js/vendor/chart.umd.js"></script>
+  <script src="js/analiz-hesap.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/analiz-ui.js"></script>
+  <script src="js/baslat.js"></script>
+</body>
+</html>

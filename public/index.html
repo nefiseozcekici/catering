@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giriş - Firuz Catering</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="auth-wrap">
+  <section class="auth-side">
+    <div class="brand" style="padding:0;border:0">
+      <img class="brand-logo lg" src="img/favicon-180.png" alt="">
+      <div><div class="brand-name" style="font-size:20px">Firuz Catering</div><div class="brand-sub">Sipariş ve Yönetim Sistemi</div></div>
+    </div>
+    <div class="auth-copy">
+      <h1>Siparişten teslimata tek ekranda takip</h1>
+      <p>Kurumsal ve bireysel yemek siparişleriniz alınır, mutfakta hazırlanır ve size ulaştırılır.</p>
+    </div>
+    <div class="auth-adres"><strong>Firuz Catering</strong><br><a href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x14bbdc44357ec3e1:0xb86639d3cd57b03b" target="_blank" rel="noopener">Fatih, 1203. Sk. No:20/A, 35410 Gaziemir/İzmir</a></div>
+  </section>
+
+  <main class="auth-main">
+    <div class="auth-box">
+      <!-- Giris -->
+      <form id="girisForm">
+        <h2>Giriş yapın</h2>
+        <p class="lead">Hesap türünüzü seçip bilgilerinizi girin.</p>
+        <div class="seg" role="radiogroup" aria-label="Giriş türü">
+          <input type="radio" name="rol" id="rolM" value="musteri" checked><label for="rolM">Müşteri Girişi</label>
+          <input type="radio" name="rol" id="rolA" value="admin"><label for="rolA">Yönetici Girişi</label>
+        </div>
+        <div class="field"><label for="kadi">Kullanıcı adı</label><input id="kadi" name="kullanici_adi" autocomplete="username" required autofocus></div>
+        <div class="field"><label for="sifre">Şifre</label><input id="sifre" name="sifre" type="password" autocomplete="current-password" required></div>
+        <div class="err-msg" id="hata" hidden></div>
+        <button class="btn primary" type="submit">Giriş Yap</button>
+        <div class="auth-foot" id="kayitLink">Hesabınız yok mu? <a href="#" id="kayitAc">Müşteri olarak kayıt olun</a></div>
+      </form>
+
+      <!-- Musteri kaydi -->
+      <form id="kayitForm" hidden>
+        <h2>Müşteri kaydı</h2>
+        <p class="lead">Sipariş verebilmek için hesap oluşturun.</p>
+        <div class="seg" role="radiogroup" aria-label="Hesap türü">
+          <input type="radio" name="musteri_tipi" id="tipB" value="Bireysel" checked><label for="tipB">Bireysel</label>
+          <input type="radio" name="musteri_tipi" id="tipK" value="Kurumsal"><label for="tipK">Kurumsal</label>
+        </div>
+        <div id="alanB">
+          <div class="field"><label>Ad soyad</label><input name="ad_soyad" autocomplete="name"></div>
+        </div>
+        <div id="alanK" hidden>
+          <div class="field"><label>Şirket adı</label><input name="ad_firma" autocomplete="organization"></div>
+          <div class="field"><label>Yetkili kişi</label><input name="yetkili_kisi" autocomplete="name"></div>
+        </div>
+        <div class="field"><label>Telefon</label><input name="telefon" type="tel" autocomplete="tel" required></div>
+        <div class="field"><label>E-posta</label><input name="eposta" type="email" autocomplete="email" required><div class="hint">Hesap ve sipariş bildirimleri bu adrese gönderilir</div></div>
+        <div class="field"><label>Kullanıcı adı</label><input name="kullanici_adi" autocomplete="username" required minlength="4" maxlength="30"><div class="hint">4-30 karakter: harf, rakam, nokta, tire veya alt çizgi</div></div>
+        <div class="field"><label>Şifre</label><input name="sifre" type="password" autocomplete="new-password" required minlength="6"><div class="hint">En az 6 karakter</div></div>
+        <div class="err-msg" id="hata2" hidden></div>
+        <button class="btn primary" type="submit">Kayıt Ol ve Giriş Yap</button>
+        <div class="auth-foot"><a href="#" id="girisAc">Girişe dön</a></div>
+      </form>
+    </div>
+  </main>
+</div>
+
+<script>
+  const $ = (s) => document.querySelector(s);
+  async function post(yol, govde) {
+    const r = await fetch('/api/auth/' + yol, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(govde) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.hata || 'İşlem başarısız');
+    return d;
+  }
+  const goster = (id, m) => { const e = $(id); e.textContent = m; e.hidden = !m; };
+  const degerler = (f) => Object.fromEntries(new FormData(f).entries());
+
+  async function girisYap(kadi, sifre, rol) {
+    const d = await post('giris', { kullanici_adi: kadi, sifre, rol });
+    location.href = d.yonlendir;
+  }
+  $('#girisForm').addEventListener('submit', async (e) => {
+    e.preventDefault(); goster('#hata', '');
+    const v = degerler(e.target); const b = e.target.querySelector('button[type=submit]'); b.disabled = true;
+    try { await girisYap(v.kullanici_adi, v.sifre, v.rol); } catch (err) { goster('#hata', err.message); b.disabled = false; }
+  });
+  const tipDegisti = () => {
+    const k = $('#tipK').checked; $('#alanK').hidden = !k; $('#alanB').hidden = k;
+    $('#alanK').querySelectorAll('input').forEach((i) => { i.required = k; }); $('#alanB').querySelectorAll('input').forEach((i) => { i.required = !k; });
+  };
+  document.querySelectorAll('input[name=musteri_tipi]').forEach((r) => r.addEventListener('change', tipDegisti)); tipDegisti();
+  $('#kayitForm').addEventListener('submit', async (e) => {
+    e.preventDefault(); goster('#hata2', '');
+    const v = degerler(e.target); const b = e.target.querySelector('button[type=submit]'); b.disabled = true;
+    try { await post('kayit', v); await girisYap(v.kullanici_adi, v.sifre, 'musteri'); } catch (err) { goster('#hata2', err.message); b.disabled = false; }
+  });
+  const panel = (kayit) => { $('#girisForm').hidden = kayit; $('#kayitForm').hidden = !kayit; };
+  $('#kayitAc').onclick = (e) => { e.preventDefault(); panel(true); };
+  $('#girisAc').onclick = (e) => { e.preventDefault(); panel(false); };
+  if (location.hash === '#kayit') panel(true);
+  // Yonetici sekmesinde kayit baglantisi gizlenir
+  document.querySelectorAll('input[name=rol]').forEach((r) => r.addEventListener('change', () => {
+    $('#kayitLink').hidden = $('#rolA').checked;
+  }));
+</script>
+</body>
+</html>

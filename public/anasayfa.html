@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firuz Catering</title>
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="css/menukart.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#FBF7EE; --ivory-2:#F3EBDA; --cobalt:#1C3170; --cobalt-2:#13234F; --turq:#167F7F; --coral:#C0412C; --gold:#B88A1E;
+  --ink:#1A2340; --ink-2:#4F5873; --line:#E2D6BE;
+  --serif:"DM Serif Display",Georgia,serif; --sans:"Karla",system-ui,sans-serif;
+  --tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23FBF7EE'/%3E%3Cpath d='M22 22h36v36H22z' fill='%231C3170'/%3E%3Cpath d='M40 14.5 65.5 40 40 65.5 14.5 40z' fill='%231C3170'/%3E%3Cpath d='M40 24 56 40 40 56 24 40z' fill='%23FBF7EE'/%3E%3Ccircle cx='40' cy='40' r='7' fill='%23167F7F'/%3E%3Cpath d='M0 0h10a10 10 0 0 1-10 10zM80 0v10a10 10 0 0 1-10-10zM0 80v-10a10 10 0 0 1 10 10zM80 80h-10a10 10 0 0 1 10-10z' fill='%23C0412C'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.band{height:28px;background:var(--tile);background-size:28px 28px;border-block:3px solid var(--cobalt)}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* Header */
+header .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-block:18px}
+header nav{display:flex;gap:26px;font-weight:600;font-size:15px}
+header nav a{text-decoration:none;padding:10px 0;border-bottom:2px solid transparent;transition:border-color .2s,color .2s}
+header nav a:hover{border-color:var(--coral);color:var(--coral)}
+.mark{display:flex;flex-direction:column;align-items:center;text-decoration:none;line-height:1}
+.mark b{font-family:var(--serif);font-weight:400;font-size:34px;color:var(--cobalt)}
+.mark small{font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:var(--coral);margin-top:4px;font-weight:700}
+.hd-r{justify-self:end;display:flex;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 24px;border-radius:999px;font:700 15px var(--sans);text-decoration:none;cursor:pointer;border:2px solid var(--cobalt);color:var(--cobalt);background:transparent;transition:background .2s,color .2s}
+.btn:hover{background:var(--cobalt);color:var(--ivory)}
+.btn.fill{background:var(--cobalt);color:var(--ivory)}
+.btn.fill:hover{background:var(--coral);border-color:var(--coral)}
+
+/* Hero */
+.hero{text-align:center;padding:64px 0 0;position:relative}
+.orn{display:flex;justify-content:center;align-items:center;gap:14px;color:var(--gold);font-size:13px;letter-spacing:.3em;text-transform:uppercase;font-weight:700}
+.orn::before,.orn::after{content:"";width:60px;height:1px;background:currentColor}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6.6vw,92px);line-height:1;color:var(--cobalt);margin:20px auto 18px;max-width:900px;letter-spacing:-.01em}
+.hero h1 em{color:var(--coral)}
+.hero p{max-width:640px;margin:0 auto 30px;color:var(--ink-2)}
+.hero p.lead{font-family:var(--serif);font-size:clamp(24px,3vw,34px);line-height:1.3;color:var(--cobalt)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero .acts{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.arches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:end;margin-top:64px}
+.arch{position:relative;padding:10px;border:2px solid var(--cobalt);border-radius:999px 999px 0 0;background:var(--ivory)}
+.arch::before{content:"";position:absolute;inset:-12px;border:1px solid var(--line);border-radius:999px 999px 0 0;pointer-events:none}
+.arch img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 0 0}
+.arch .lbl{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);background:var(--coral);color:#fff;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:8px 16px;border-radius:999px;white-space:nowrap}
+.floor{height:56px;background:var(--tile);background-size:40px 40px;border-top:3px solid var(--cobalt);margin-top:-3px}
+
+/* Menu tiles */
+section{padding:100px 0}
+.sh{text-align:center;margin-bottom:56px}
+.sh h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.4vw,56px);line-height:1.05;color:var(--cobalt);margin:14px 0 10px}
+.sh p{color:var(--ink-2);max-width:560px;margin:0 auto}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.tile{background:#fff;border:2px solid var(--cobalt);border-radius:160px 160px 14px 14px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.tile:hover{transform:translateY(-4px);box-shadow:0 18px 34px -16px rgba(28,49,112,.45)}
+.tile-top{height:120px;background:var(--tile);background-size:40px 40px;border-bottom:2px solid var(--cobalt);display:grid;place-items:center}
+.tile-top span{width:66px;height:66px;border-radius:50%;background:var(--ivory);border:2px solid var(--cobalt);display:grid;place-items:center;color:var(--coral)}
+.tile-b{padding:22px 22px 26px}
+.tile h3{font-family:var(--serif);font-weight:400;font-size:26px;color:var(--cobalt);margin:0 0 12px;text-align:center}
+.tile ul{list-style:none;margin:0;padding:0;font-size:15px}
+.tile li{text-align:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+.tile li:last-child{border:0}
+
+/* Services */
+.svc{background:var(--cobalt);color:var(--ivory);position:relative}
+.svc .sh h2{color:var(--ivory)}
+.svc .sh p{color:#C7CEE6}
+.svc .orn{color:#E8C35A}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid rgba(255,255,255,.18)}
+.s{padding:34px 30px;border:1px solid rgba(255,255,255,.18);display:flex;gap:18px;align-items:flex-start}
+.s .md{width:56px;height:56px;flex:none;border-radius:50%;background:var(--ivory);color:var(--cobalt);display:grid;place-items:center;box-shadow:0 0 0 4px var(--cobalt),0 0 0 6px #E8C35A}
+.s h3{font-family:var(--serif);font-weight:400;font-size:24px;margin:2px 0 4px}
+.s p{margin:0;color:#C7CEE6;font-size:15px}
+
+/* Process medallions */
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;position:relative}
+.steps::before{content:"";position:absolute;top:44px;left:8%;right:8%;border-top:2px dotted var(--gold)}
+.st{text-align:center;position:relative}
+.st .n{width:88px;height:88px;margin:0 auto 16px;border-radius:50%;background:var(--ivory);border:2px solid var(--cobalt);display:grid;place-items:center;font-family:var(--serif);font-size:36px;color:var(--coral);box-shadow:inset 0 0 0 6px var(--ivory),inset 0 0 0 7px var(--line)}
+.st h3{font-size:16px;margin:0 0 4px;color:var(--cobalt)}
+.st p{font-size:14px;color:var(--ink-2);margin:0}
+
+/* Cartouche quote */
+.cart{max-width:880px;margin:0 auto;text-align:center;padding:56px 48px;background:var(--ivory-2);border:2px solid var(--cobalt);clip-path:polygon(28px 0,calc(100% - 28px) 0,100% 28px,100% calc(100% - 28px),calc(100% - 28px) 100%,28px 100%,0 calc(100% - 28px),0 28px);position:relative}
+.cart blockquote{font-family:var(--serif);font-size:clamp(26px,3vw,36px);line-height:1.25;color:var(--cobalt);margin:0}
+.cart cite{display:block;margin-top:18px;font-style:normal;font-weight:700;color:var(--coral);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+
+/* CTA */
+.cta{padding:0 0 100px}
+.cta-box{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--cobalt);border-radius:20px;overflow:hidden;background:#fff}
+.cta-box img{width:100%;height:100%;object-fit:cover;min-height:320px}
+.cta-c{padding:48px}
+.cta-c h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,3.6vw,46px);line-height:1.05;color:var(--cobalt);margin:0 0 14px}
+.cta-c p{color:var(--ink-2);margin:0 0 26px}
+footer{background:var(--cobalt-2);color:#B9C2DE;font-size:14.5px;padding:56px 0 0}
+.ft{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:36px}
+.ft-brand{display:flex;gap:16px;align-items:flex-start}
+.ft-brand img{border-radius:12px;flex:none}
+.ft-brand b{font-family:var(--serif);font-weight:400;font-size:24px;color:#fff}
+.ft-brand p{margin:6px 0 0;max-width:280px;line-height:1.55}
+.ft-col h4{margin:0 0 12px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#E8C268}
+.ft-col a{display:block;color:#DCE2F4;text-decoration:none;padding:4px 0;line-height:1.55}
+.ft-col a:hover{color:#fff;text-decoration:underline}
+.ft-alt{margin-top:40px;padding-block:18px;border-top:1px solid rgba(255,255,255,.14);font-size:13px;color:#98A3C8}
+@media (max-width:900px){.ft{grid-template-columns:1fr 1fr}.ft-brand{grid-column:1/-1}}
+@media (max-width:520px){.ft{grid-template-columns:1fr}}
+
+@media (max-width:1024px){
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:repeat(3,1fr);row-gap:32px}
+  .steps::before{display:none}
+}
+@media (max-width:720px){
+  header .wrap{grid-template-columns:1fr auto}
+  header nav{display:none}
+  .hd-r .btn:not(.fill){display:none}
+  .mark{align-items:flex-start}
+  .arches{grid-template-columns:1fr 1fr;gap:16px}
+  .arch.mid{grid-column:1/-1;order:-1;max-width:380px;margin:0 auto 24px;width:100%}
+  .arch .lbl{font-size:11px;padding:6px 12px}
+  .tiles,.svc-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .cta-box{grid-template-columns:1fr}
+  .cta-c{padding:32px 24px}
+  .cart{padding:44px 24px}
+  section{padding:72px 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.hesap{padding:80px 0;background:var(--ivory-2);border-top:1px solid var(--line)}
+.hesap .sec-head{text-align:center;margin-bottom:28px}.hesap .sec-head h2{margin:6px 0}.hesap .sec-head p{margin:0;color:var(--ink-2)}
+.hesap-box{max-width:460px;margin:0 auto;background:#fff;border:2px solid var(--cobalt);border-radius:18px;padding:26px;box-shadow:0 0 0 6px var(--ivory-2),0 0 0 7px var(--line)}
+.hesap .tabs{display:flex;gap:6px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.hesap .tabs button{flex:1;background:none;border:0;border-bottom:3px solid transparent;padding:10px;font:600 16px var(--sans);color:var(--ink-2);cursor:pointer}
+.hesap .tabs button.on{color:var(--cobalt);border-bottom-color:var(--coral)}
+.hesap form{display:grid;gap:14px}.hesap form[hidden],.hesap [hidden]{display:none}
+.hesap label{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--ink-2)}
+.hesap input:not([type=radio]){font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--ivory);color:var(--ink)}
+.hesap input:focus{outline:2px solid var(--cobalt);border-color:var(--cobalt)}
+.hesap .seg{display:flex;border:1px solid var(--cobalt);border-radius:999px;overflow:hidden}
+.hesap .seg input{position:absolute;opacity:0}.hesap .seg label{flex:1;text-align:center;padding:9px;cursor:pointer;font-size:14px;color:var(--cobalt)}
+.hesap .seg input:checked+label{background:var(--cobalt);color:#fff}
+.hesap .err{background:#fbe7e3;color:var(--coral);padding:10px 12px;border-radius:10px;font-size:14px}
+.hesap .btn{width:100%;cursor:pointer;justify-content:center}
+/* Hizmet kartlari (tiklanabilir) ve menu paneli */
+button.s{font:inherit;color:inherit;text-align:left;cursor:pointer;background:transparent;border:1px solid rgba(255,255,255,.18);transition:background .2s}
+button.s:hover,button.s[aria-expanded=true]{background:rgba(255,255,255,.1)}
+button.s[aria-expanded=true] .md{box-shadow:0 0 0 4px var(--cobalt),0 0 0 6px var(--coral)}
+.s-go{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#E8C35A}
+.s-go::after{content:" \2192"}
+button.s[aria-expanded=true] .s-go::after{content:" \2193"}
+.svc-panel{margin-top:34px;background:var(--ivory);color:var(--ink);border-radius:22px;padding:34px;border:2px solid #E8C35A;box-shadow:0 0 0 6px var(--cobalt),0 0 0 7px rgba(255,255,255,.25)}
+.svc-panel[hidden]{display:none}
+.sp-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+.sp-k{font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.sp-head h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,38px);line-height:1.1;color:var(--cobalt);margin:4px 0}
+.sp-head p{margin:0;color:var(--ink-2);max-width:620px}
+.sp-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.sp-chips button{font:600 14px var(--sans);border:1.5px solid var(--cobalt);background:transparent;color:var(--cobalt);padding:8px 16px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.sp-chips button:hover{background:var(--ivory-2)}
+.sp-chips button.on{background:var(--cobalt);color:#fff}
+/* Surec + Hakkimizda */
+.about{position:relative;overflow:hidden;border:2px solid var(--cobalt);border-radius:22px;box-shadow:0 0 0 6px var(--ivory),0 0 0 7px var(--line);margin-top:72px;min-height:300px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(rgba(251,247,238,.8),rgba(251,247,238,.8)),url("img/giris.jpg") center 55%/cover no-repeat}
+.about-in{padding:48px 40px;text-align:center;max-width:860px}
+.about p{margin:18px 0 0;font-family:var(--serif);font-size:clamp(21px,2vw,26px);line-height:1.45;color:var(--cobalt)}
+.hesap .sel{margin:0 0 14px;padding:10px 12px;border-radius:10px;background:#E8F3F3;color:#0e5959;font-size:14px;font-weight:600}
+
+/* Menumuzden secmeler: donen kartlar */
+.fc{perspective:1200px;height:440px;outline:none}
+.fc-in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.fc:hover .fc-in,.fc:focus-within .fc-in,.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fc-f.tile:hover{transform:none;box-shadow:none}
+.fc-b{transform:rotateY(180deg);background:var(--cobalt);color:var(--ivory);border:2px solid var(--cobalt);border-radius:160px 160px 14px 14px;padding:40px 24px 20px;display:flex;flex-direction:column;text-align:center}
+.fc-bh h3{font-family:var(--serif);font-weight:400;font-size:26px;margin:0 0 4px;color:#fff}
+.fc-bh p{margin:0 0 12px;font-size:13.5px;color:#cfd6ee}
+.fc-l{list-style:none;margin:0;padding:0;flex:1;overflow:auto;text-align:left;font-size:14px}
+.fc-l li{padding:6px 0;border-top:1px dashed rgba(255,255,255,.28)}
+.fc-l b{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#E8C268}
+.fc-l span{color:#f1f3fb}
+.fc-go{margin-top:10px;align-self:center;font-weight:700;font-size:14px;color:#fff;text-decoration:none;border:2px solid #fff;border-radius:999px;padding:8px 18px}
+.fc-go:hover{background:var(--coral);border-color:var(--coral)}
+@media (hover:none){.fc:hover .fc-in{transform:none}.fc.flip .fc-in{transform:rotateY(180deg)}}
+@media (prefers-reduced-motion:reduce){.fc-in{transition:none}}
+/* Yukari cik */
+.ust{position:fixed;right:22px;bottom:22px;z-index:70;width:48px;height:48px;border-radius:50%;border:2px solid var(--cobalt);background:var(--cobalt);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px -8px rgba(19,35,79,.6);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,background .2s,visibility .25s}
+.ust.on{opacity:1;visibility:visible;transform:none}
+.ust:hover{background:var(--coral);border-color:var(--coral)}
+.ust svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:720px){.svc-panel{padding:22px 16px}}
+</style>
+</head>
+<body>
+<div class="band" aria-hidden="true"></div>
+<header>
+  <div class="wrap">
+    <nav aria-label="Ana menü"><a href="#menu">Menü</a><a href="#hizmet">Hizmetler</a><a href="#surec">Süreç</a><a href="#hakkimizda">Hakkımızda</a></nav>
+    <a class="mark" href="#"><b>Firuz</b><small>Catering</small></a>
+    <div class="hd-r"><a class="btn" href="#hesap" id="hdUye">Üye ol</a><a class="btn fill" href="#hesap" id="hdGiris">Giriş</a></div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding-bottom:0;padding-top:72px">
+    <div class="wrap">
+      <h1 class="sr">Firuz Catering</h1>
+      <p class="lead">Ev usulü tencere yemeklerinden düğün sofralarına; geleneksel reçeteler, modern bir sipariş sistemiyle buluşuyor.</p>
+      <div class="acts"><a class="btn fill" href="#kayit">Sipariş verin</a><a class="btn" href="#menu">Menüyü inceleyin</a></div>
+      <div class="arches">
+        <div class="arch"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=700&q=75&auto=format&fit=crop" alt="Közlenmiş sebzelerle şiş kebaplar"><span class="lbl">Izgara</span></div>
+        <div class="arch mid"><img src="img/giris.jpg" alt="Firuz Catering servis tepsisinde kanepeler"><span class="lbl">Davet</span></div>
+        <div class="arch"><img src="https://images.unsplash.com/photo-1555244162-803834f70033?w=700&q=75&auto=format&fit=crop" alt="Büfede sıcak yemekler"><span class="lbl">Tabldot</span></div>
+      </div>
+    </div>
+    <div class="floor" aria-hidden="true"></div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="sh"><div class="orn">Sofranın dört köşesi</div><h2>Menümüzden seçmeler</h2><p>301 çeşitlik reçete defterimizden seçtiklerimiz.</p></div>
+      <div class="tiles">
+        <article class="fc" tabindex="0" aria-label="Haftanın menüsü, ayrıntı için üzerine gelin"><div class="fc-in">
+          <div class="fc-f tile"><div class="tile-top"><span><svg class="i"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span></div>
+            <div class="tile-b"><h3>Haftanın menüsü</h3><ul><li>Mercimek Çorbası</li><li>Fırın Tavuk</li><li>Sebzeli Bulgur Pilavı</li><li>Cacık</li></ul></div></div>
+          <div class="fc-b"><div class="fc-bh"><h3>Haftanın menüsü</h3><p>Her gün farklı, hafta boyu dengeli</p></div>
+            <ul class="fc-l"><li><b>Pazartesi</b><span>Mercimek çorbası, fırın tavuk, bulgur pilavı</span></li><li><b>Salı</b><span>Ezogelin, etli nohut, makarna, cacık</span></li><li><b>Çarşamba</b><span>Yayla çorbası, kuru fasulye, pilav, turşu</span></li><li><b>Perşembe</b><span>Domates çorbası, tas kebabı, şehriyeli pilav</span></li></ul>
+            <a class="fc-go" href="#hizmet">Aylık menülere göz at</a></div>
+        </div></article>
+        <article class="fc" tabindex="0" aria-label="Dünya mutfakları, ayrıntı için üzerine gelin"><div class="fc-in">
+          <div class="fc-f tile"><div class="tile-top"><span><svg class="i"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span></div>
+            <div class="tile-b"><h3>Dünya mutfakları</h3><ul><li>Soslu Spagetti</li><li>Fırın Makarna</li><li>Tavuk Döner</li><li>Profiterol</li></ul></div></div>
+          <div class="fc-b"><div class="fc-bh"><h3>Dünya mutfakları</h3><p>İtalyan, Uzak Doğu ve daha fazlası</p></div>
+            <ul class="fc-l"><li><b>İtalyan</b><span>Soslu spagetti, fırın makarna, lazanya</span></li><li><b>Meksika</b><span>Tavuklu tortilla, baharatlı pilav</span></li><li><b>Uzak Doğu</b><span>Soya soslu tavuk, sebzeli noodle</span></li><li><b>Akdeniz</b><span>Izgara sebze, humus, falafel</span></li></ul>
+            <a class="fc-go" href="#hizmet">Aylık menülere göz at</a></div>
+        </div></article>
+        <article class="fc" tabindex="0" aria-label="Anadolu sofrası, ayrıntı için üzerine gelin"><div class="fc-in">
+          <div class="fc-f tile"><div class="tile-top"><span><svg class="i"><path d="M3 13h18M5 13a7 7 0 0 1 14 0M12 6V4M7 17h10"/></svg></span></div>
+            <div class="tile-b"><h3>Anadolu sofrası</h3><ul><li>Kuzu Kapama</li><li>Tas Kebabı</li><li>Yaprak Sarma</li><li>Kemalpaşa Tatlısı</li></ul></div></div>
+          <div class="fc-b"><div class="fc-bh"><h3>Anadolu sofrası</h3><p>Yöresel lezzetler, ev yapımı tadında</p></div>
+            <ul class="fc-l"><li><b>Et yemekleri</b><span>Kuzu kapama, tas kebabı, orman kebabı</span></li><li><b>Zeytinyağlılar</b><span>Yaprak sarma, enginar, taze fasulye</span></li><li><b>Hamur işi</b><span>Su böreği, kıymalı gözleme, mantı</span></li><li><b>Pilavlar</b><span>Şehriyeli pilav, bulgur pilavı, iç pilav</span></li></ul>
+            <a class="fc-go" href="#hizmet">Aylık menülere göz at</a></div>
+        </div></article>
+        <article class="fc" tabindex="0" aria-label="Fit ve diyet, ayrıntı için üzerine gelin"><div class="fc-in">
+          <div class="fc-f tile"><div class="tile-top"><span><svg class="i"><path d="M11 20A7 7 0 0 1 4 13C4 7 9 4 20 4c0 11-3 16-9 16Z"/><path d="M4 20c4-4 7-6 11-8"/></svg></span></div>
+            <div class="tile-b"><h3>Fit ve diyet</h3><ul><li>Tavuk Şiş (Diyet)</li><li>Fırın Balık (Diyet)</li><li>Ispanak (Diyet)</li><li>Domates Çorba (Diyet)</li></ul></div></div>
+          <div class="fc-b"><div class="fc-bh"><h3>Fit ve diyet</h3><p>Hafif, dengeli, etiketli porsiyonlar</p></div>
+            <ul class="fc-l"><li><b>Ana yemek</b><span>Tavuk şiş, fırın balık, ızgara köfte</span></li><li><b>Sebze</b><span>Ispanak, pırasa, patlıcan (diyet)</span></li><li><b>Çorba</b><span>Domates, sebze, mercimek (yağsız)</span></li><li><b>Salata</b><span>Mevsim yeşillik, çoban, kinoa salata</span></li></ul>
+            <a class="fc-go" href="#hizmet">Aylık menülere göz at</a></div>
+        </div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="svc" id="hizmet">
+    <div class="wrap">
+      <div class="sh"><div class="orn">Kimlere hizmet veriyoruz</div><h2>Her sofraya uygun bir mutfak</h2><p>İhtiyacınıza göre menü, porsiyon ve servis planı.</p></div>
+      <div class="svc-grid">
+        <button type="button" class="s" data-svc="Kurumsal" data-kat="1,2,7,8,9" aria-expanded="false" aria-controls="svcPanel"><div class="md"><svg class="i"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6"/></svg></div><div><h3>Kurumsal</h3><p>Ofis ve fabrika için günlük tabldot.</p><span class="s-go">Aylık menüleri gör</span></div></button>
+        <button type="button" class="s" data-svc="Okul ve yurt" data-kat="1,5,6,9" aria-expanded="false" aria-controls="svcPanel"><div class="md"><svg class="i"><path d="m2 9 10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/></svg></div><div><h3>Okul ve yurt</h3><p>Haftalık planlı dengeli menüler.</p><span class="s-go">Aylık menüleri gör</span></div></button>
+        <button type="button" class="s" data-svc="Hastane ve huzurevi" data-kat="6,5,1,9" aria-expanded="false" aria-controls="svcPanel"><div class="md"><svg class="i"><path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg></div><div><h3>Hastane ve huzurevi</h3><p>Diyet menüler ayrı hazırlanır; yumuşak, az tuzlu, besleyici.</p><span class="s-go">Aylık menüleri gör</span></div></button>
+        <button type="button" class="s" data-svc="Otel" data-kat="7,9,8,10" aria-expanded="false" aria-controls="svcPanel"><div class="md"><svg class="i"><path d="M3 20h18M5 20V9h14v11M9 9V5h6v4"/></svg></div><div><h3>Otel</h3><p>Sezonda ek mutfak kapasitesi.</p><span class="s-go">Aylık menüleri gör</span></div></button>
+        <button type="button" class="s" data-svc="Düğün ve nişan" data-kat="3,4,8,10" aria-expanded="false" aria-controls="svcPanel"><div class="md"><svg class="i"><path d="M8 21h8M12 17v4M7 3h10l-1 7a4 4 0 0 1-8 0z"/></svg></div><div><h3>Düğün ve nişan</h3><p>Kokteyl, yemek ve servis ekibi.</p><span class="s-go">Aylık menüleri gör</span></div></button>
+        <button type="button" class="s" data-svc="Bireysel" data-kat="4,5,9,1" aria-expanded="false" aria-controls="svcPanel"><div class="md"><svg class="i"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><div><h3>Bireysel</h3><p>Ev daveti, doğum günü ve özel günler için.</p><span class="s-go">Aylık menüleri gör</span></div></button>
+      </div>
+      <div class="svc-panel" id="svcPanel" hidden>
+        <div class="sp-head">
+          <div><div class="sp-k">Aylık menüler</div><h3 id="spBaslik"></h3><p id="spAlt"></p></div>
+          <a class="btn fill" href="#hesap" id="spSiparis">Sipariş ver</a>
+        </div>
+        <div class="sp-chips" id="spChips" role="group" aria-label="Menü kategorisi"></div>
+        <div class="mk-grid" id="spGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="surec">
+    <div class="wrap">
+      <div class="sh"><div class="orn">Usulüyle</div><h2>Siparişiniz nasıl hazırlanır?</h2></div>
+      <div class="steps">
+        <div class="st"><div class="n">1</div><h3>Sipariş</h3><p>Portaldan menü seçimi</p></div>
+        <div class="st"><div class="n">2</div><h3>Onay</h3><p>Teklif ve stok kontrolü</p></div>
+        <div class="st"><div class="n">3</div><h3>Mutfak</h3><p>Üretim emri, diyet ayrımı</p></div>
+        <div class="st"><div class="n">4</div><h3>Paket</h3><p>Hazırlık ve paketleme</p></div>
+        <div class="st"><div class="n">5</div><h3>Yol</h3><p>Sevkiyat planı</p></div>
+        <div class="st"><div class="n">6</div><h3>Teslim</h3><p>Eksiksiz teslim onayı</p></div>
+      </div>
+      <aside class="about" id="hakkimizda">
+        <div class="about-in">
+          <div class="orn" style="justify-content:center">Hakkımızda</div>
+          <p>1986'dan beri İzmir merkezli kurumsal yemek hizmeti veriyoruz. Fabrika, plaza, şantiye, kampüs ve kamu kurumlarına taşımalı yemek, yerinde mutfak, paket ve kumanya ile kurumsal etkinlik hizmeti sunuyoruz.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="hesap" id="hesap"><div class="wrap">
+    <div class="sec-head"><div class="orn">Hoş geldiniz</div><h2>Giriş yapın veya üye olun</h2><p>Siparişinizi vermek ve takip etmek için hesabınıza girin.</p></div>
+    <div class="hesap-box">
+      <p class="sel" id="secMenu" hidden></p>
+      <div class="tabs" role="tablist"><button type="button" id="tGiris" class="on">Giriş</button><button type="button" id="tKayit">Üye ol</button></div>
+      <form id="girisForm">
+        <div class="seg"><input type="radio" name="rol" id="rolM" value="musteri" checked><label for="rolM">Müşteri</label><input type="radio" name="rol" id="rolA" value="admin"><label for="rolA">Yönetici</label></div>
+        <label>Kullanıcı adı<input id="kadi" name="kullanici_adi" autocomplete="username" required></label>
+        <label>Şifre<input id="sifre" name="sifre" type="password" autocomplete="current-password" required></label>
+        <div class="err" id="hata" hidden></div>
+        <button class="btn fill" type="submit">Giriş yap</button>
+      </form>
+      <form id="kayitForm" hidden>
+        <div class="seg"><input type="radio" name="musteri_tipi" id="tipB" value="Bireysel" checked><label for="tipB">Bireysel</label><input type="radio" name="musteri_tipi" id="tipK" value="Kurumsal"><label for="tipK">Kurumsal</label></div>
+        <div id="alanB"><label>Ad soyad<input name="ad_soyad" autocomplete="name"></label></div>
+        <div id="alanK" hidden><label>Şirket adı<input name="ad_firma" autocomplete="organization"></label><label>Yetkili kişi<input name="yetkili_kisi" autocomplete="name"></label></div>
+        <label>Telefon<input name="telefon" type="tel" autocomplete="tel" required></label>
+        <label>E-posta<input name="eposta" type="email" autocomplete="email" required></label>
+        <label>Kullanıcı adı<input name="kullanici_adi" autocomplete="username" required minlength="4" maxlength="30"></label>
+        <label>Şifre<input name="sifre" type="password" autocomplete="new-password" required minlength="6"></label>
+        <div class="err" id="hata2" hidden></div>
+        <button class="btn fill" type="submit">Üye ol ve giriş yap</button>
+      </form>
+    </div>
+  </div></section>
+</main>
+<div class="band" aria-hidden="true"></div>
+<footer>
+  <div class="wrap ft">
+    <div class="ft-brand">
+      <img src="img/favicon-180.png" alt="" width="64" height="64">
+      <div><b>Firuz Catering</b><p>1986'dan beri İzmir merkezli kurumsal yemek ve catering hizmeti.</p></div>
+    </div>
+    <div class="ft-col"><h4>İletişim</h4>
+      <a href="tel:+908502593737">0850 259 37 37</a>
+      <a href="mailto:info@firuzcatering.com">info@firuzcatering.com</a></div>
+    <div class="ft-col"><h4>Adres</h4>
+      <a href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x14bbdc44357ec3e1:0xb86639d3cd57b03b" target="_blank" rel="noopener">Fatih, 1203. Sk. No:20/A<br>35410 Gaziemir / İzmir</a></div>
+    <div class="ft-col"><h4>Sayfalar</h4>
+      <a href="#menu">Menü</a><a href="#hizmet">Hizmetler</a><a href="#surec">Süreç</a><a href="#hakkimizda">Hakkımızda</a><a href="#hesap">Giriş / Üye ol</a></div>
+  </div>
+  <div class="wrap ft-alt"><span>© 2026 Firuz Catering. Tüm hakları saklıdır.</span></div>
+</footer>
+<script src="js/menukart.js"></script>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  let KAT = [], MENU = [], aktifSvc = null, aktifKat = null;
+  const yukle = fetch('/api/acik/menuler').then((r) => r.json()).then((d) => { KAT = d.kategoriler; MENU = d.menuler; }).catch(() => { KAT = []; MENU = []; });
+
+  const hesabaGit = (menu) => {
+    try { if (menu) sessionStorage.setItem('firuz_menu', JSON.stringify({ kod: menu.yemek_kodu, ad: menu.menu_adi, min: menu.min_kisi })); } catch (e) {}
+    const k = $('#secMenu');
+    if (menu) { k.textContent = `Seçtiğiniz menü: ${menu.menu_adi}. Giriş yaptıktan sonra sepetinize eklenir.`; k.hidden = false; } else k.hidden = true;
+    $('#tGiris').click();
+    $('#hesap').scrollIntoView({ behavior: 'smooth' });
+  };
+
+  function menuleriCiz() {
+    const liste = MENU.filter((m) => m.kategori_id === aktifKat);
+    const grid = $('#spGrid');
+    grid.innerHTML = liste.length ? liste.map((m) => MK.kart(m, `<button type="button" class="mk-btn" data-sip="${m.menu_id}">Bu menüyle sipariş ver</button>`, { fiyat: false })).join('')
+      : '<div class="mk-empty">Bu kategoride şu an yayında menü yok.</div>';
+    grid.querySelectorAll('[data-sip]').forEach((b) => { b.onclick = () => hesabaGit(MENU.find((m) => m.menu_id === Number(b.dataset.sip))); });
+  }
+  function chipCiz(ids) {
+    $('#spChips').innerHTML = ids.map((id) => { const k = KAT.find((x) => x.kategori_id === id); return k ? `<button type="button" data-k="${id}" class="${id === aktifKat ? 'on' : ''}">${MK.esc(k.kategori_adi)}</button>` : ''; }).join('');
+    $('#spChips').querySelectorAll('button').forEach((b) => { b.onclick = () => { aktifKat = Number(b.dataset.k); chipCiz(ids); menuleriCiz(); }; });
+  }
+  MK.baglaDokunma($('#spGrid'));
+
+  document.querySelectorAll('button[data-svc]').forEach((b) => b.addEventListener('click', async () => {
+    await yukle;
+    const panel = $('#svcPanel');
+    const acik = aktifSvc === b && !panel.hidden;
+    document.querySelectorAll('button[data-svc]').forEach((x) => x.setAttribute('aria-expanded', 'false'));
+    if (acik) { panel.hidden = true; aktifSvc = null; return; }
+    aktifSvc = b; b.setAttribute('aria-expanded', 'true');
+    const ids = b.dataset.kat.split(',').map(Number);
+    aktifKat = ids[0];
+    $('#spBaslik').textContent = b.dataset.svc + ' için aylık menüler';
+    $('#spAlt').textContent = 'Menü kartlarının üzerine gelerek içeriği ve malzemeleri görebilirsiniz. Siparişler en az 10 kişilik verilir.';
+    $('#spSiparis').onclick = (e) => { e.preventDefault(); hesabaGit(null); };
+    chipCiz(ids); menuleriCiz();
+    panel.hidden = false;
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }));
+})();
+</script>
+<button type="button" class="ust" id="ust" aria-label="Sayfanın başına dön"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(()=>{const $=s=>document.querySelector(s);
+const post=async(y,g)=>{const r=await fetch('/api/auth/'+y,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(g)});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.hata||'İşlem başarısız');return d};
+const goster=(id,m)=>{const e=$(id);e.textContent=m;e.hidden=!m};const deger=f=>Object.fromEntries(new FormData(f).entries());
+const giris=async(k,s,r)=>{const d=await post('giris',{kullanici_adi:k,sifre:s,rol:r});location.href=d.yonlendir};
+const sekme=k=>{$('#girisForm').hidden=k;$('#kayitForm').hidden=!k;$('#tGiris').classList.toggle('on',!k);$('#tKayit').classList.toggle('on',k)};
+$('#tGiris').onclick=()=>sekme(false);$('#tKayit').onclick=()=>sekme(true);
+$('#hdUye').addEventListener('click',()=>sekme(true));$('#hdGiris').addEventListener('click',()=>sekme(false));
+if(location.hash==='#kayit'){sekme(true);location.hash='#hesap'}
+document.querySelectorAll('a[href="#kayit"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();sekme(true);$('#hesap').scrollIntoView({behavior:'smooth'});}));
+$('#girisForm').addEventListener('submit',async e=>{e.preventDefault();goster('#hata','');const v=deger(e.target),b=e.target.querySelector('button[type=submit]');b.disabled=true;try{await giris(v.kullanici_adi,v.sifre,v.rol)}catch(x){goster('#hata',x.message);b.disabled=false}});
+const tip=()=>{const k=$('#tipK').checked;$('#alanK').hidden=!k;$('#alanB').hidden=k;$('#alanK').querySelectorAll('input').forEach(i=>i.required=k);$('#alanB').querySelectorAll('input').forEach(i=>i.required=!k)};
+document.querySelectorAll('input[name=musteri_tipi]').forEach(r=>r.addEventListener('change',tip));tip();
+$('#kayitForm').addEventListener('submit',async e=>{e.preventDefault();goster('#hata2','');const v=deger(e.target),b=e.target.querySelector('button[type=submit]');b.disabled=true;try{await post('kayit',v);await giris(v.kullanici_adi,v.sifre,'musteri')}catch(x){goster('#hata2',x.message);b.disabled=false}});
+})();
+
+// Yukari cik dugmesi + donen kartlarda dokunmatik destek
+(() => {
+  const u = document.getElementById('ust');
+  const goster = () => u.classList.toggle('on', window.scrollY > 500);
+  window.addEventListener('scroll', goster, { passive: true }); goster();
+  u.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  document.querySelectorAll('.fc').forEach((k) => k.addEventListener('click', (ev) => {
+    if (ev.target.closest('a')) return;
+    if (matchMedia('(hover: none)').matches) k.classList.toggle('flip');
+  }));
+})();
+</script>
+</body>
+</html>

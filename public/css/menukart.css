@@ -1,0 +1,33 @@
+/* Aylik menu kartlari: uzerine gelince (veya dokununca) arkaya doner, malzemeli menu detayi gosterir */
+.mk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:24px}
+.mk{--c:#1C3170;--c2:#13234F;--a:#C0412C;--g:#B88A1E;--iv:#FBF7EE;--ln:#E2D6BE;--ink:#1A2340;--ink2:#4F5873;
+  perspective:1200px;height:430px;outline:none;font-family:'Karla',system-ui,sans-serif;font-size:15px;line-height:1.5;text-align:left;color:var(--ink)}
+.mk-in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.mk:hover .mk-in,.mk:focus-within .mk-in,.mk.flip .mk-in{transform:rotateY(180deg)}
+.mk-f,.mk-b{position:absolute;inset:0;border:2px solid var(--c);border-radius:18px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;display:flex;flex-direction:column}
+.mk-b{transform:rotateY(180deg);background:var(--iv)}
+.mk-tile{height:92px;flex:none;background:var(--c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%231C3170'/%3E%3Cpath d='M40 10 70 40 40 70 10 40z' fill='none' stroke='%23FBF7EE' stroke-opacity='.55' stroke-width='3'/%3E%3Ccircle cx='40' cy='40' r='7' fill='%23167F7F'/%3E%3Cpath d='M0 0h12a12 12 0 0 1-12 12zM80 0v12a12 12 0 0 1-12-12zM0 80v-12a12 12 0 0 1 12 12zM80 80h-12a12 12 0 0 1 12-12z' fill='%23C0412C'/%3E%3C/svg%3E") repeat;border-bottom:3px solid var(--a);position:relative}
+.mk-cat{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);background:var(--a);color:#fff;font:700 11px 'Karla',sans-serif;letter-spacing:.09em;text-transform:uppercase;padding:6px 14px;border-radius:999px;white-space:nowrap;max-width:88%;overflow:hidden;text-overflow:ellipsis}
+.mk-fb{padding:30px 22px 20px;display:flex;flex-direction:column;flex:1;min-height:0}
+.mk-t{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:26px;line-height:1.12;color:var(--c);margin:0 0 10px;text-align:center}
+.mk-d{color:var(--ink2);font-size:14.5px;margin:0;text-align:center;flex:1;overflow:hidden}
+.mk-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px 0}
+.mk-chip{font:600 12px 'Karla',sans-serif;border:1px solid var(--ln);border-radius:999px;padding:3px 10px;color:var(--ink2);background:var(--iv)}
+.mk-chip.v{border-color:#167F7F;color:#167F7F}
+.mk-price{text-align:center;border-top:1px dashed var(--ln);padding-top:12px;font-family:'DM Serif Display',Georgia,serif;font-size:30px;color:var(--c);line-height:1}
+.mk-price small{font:600 13px 'Karla',sans-serif;color:var(--ink2);margin-left:4px}
+.mk-hint{margin-top:8px;text-align:center;font-size:12px;color:var(--g);letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.mk-bh{flex:none;padding:14px 18px 10px;border-bottom:2px solid var(--c);background:var(--c);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mk-bh b{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:20px;line-height:1.1}
+.mk-bh span{font:700 15px 'Karla',sans-serif;white-space:nowrap}
+.mk-bc{flex:1;min-height:0;overflow-y:auto;padding:10px 18px 4px;scrollbar-width:thin}
+.mk-bc h5{margin:10px 0 2px;font:700 11px 'Karla',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--a)}
+.mk-y{margin:0;font-weight:700;font-size:14.5px;color:var(--c)}
+.mk-m{margin:0 0 4px;font-size:12.5px;color:var(--ink2);line-height:1.4}
+.mk-act{flex:none;padding:10px 16px 14px;border-top:1px solid var(--ln);display:flex;gap:8px;align-items:center;background:var(--iv)}
+.mk-act input{width:72px;font:600 14px 'Karla',sans-serif;padding:8px;border:1px solid var(--ln);border-radius:10px;background:#fff;color:var(--ink)}
+.mk-btn{flex:1;font:700 14px 'Karla',sans-serif;padding:10px 12px;border-radius:999px;border:2px solid var(--c);background:var(--c);color:#fff;cursor:pointer;transition:background .2s,border-color .2s}
+.mk-btn:hover{background:var(--a);border-color:var(--a)}
+.mk-empty{grid-column:1/-1;text-align:center;padding:36px;border:1px dashed var(--ln);border-radius:14px;color:var(--ink2)}
+@media (max-width:720px){.mk{height:460px}}
+@media (prefers-reduced-motion:reduce){.mk-in{transition:none}}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Firuz Catering - Müşteri Portalı</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/menukart.css">
+</head>
+<body>
+  <header class="topnav" id="sidebar">
+    <div class="tn-in">
+      <a class="brand" href="#/siparis-ver">
+        <img class="brand-logo" src="img/favicon-180.png" alt="">
+        <div><div class="brand-name">Firuz Catering</div><div class="brand-sub">Müşteri Portalı</div></div>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Menüyü aç">Menü</button>
+      <nav class="nav" id="nav" aria-label="Müşteri menüsü">
+        <a href="#/siparis-ver" data-route="siparis-ver">Menü</a>
+        <a href="#/sepet" data-route="sepet">Sepetim <span class="sepet-pill sepet-say">0</span></a>
+        <a href="#/siparislerim" data-route="siparislerim">Sipariş Durumu</a>
+        <a href="#/geri-bildirim" data-route="geri-bildirim">Geri Bildirim</a>
+      </nav>
+      <div class="tn-right">
+        <a class="who" href="#/hesabim" title="Hesap ayarları"><svg class="who-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"/></svg><span id="who"></span></a>
+        <span class="firma" id="firma"></span>
+        <button class="btn sm" id="cikis">Çıkış</button>
+      </div>
+    </div>
+  </header>
+  <h1 id="pageTitle" hidden>Sipariş Ver</h1>
+
+  <div class="main">
+    <main class="content" id="view"></main>
+  </div>
+
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head"><h2 id="modalTitle"></h2><button class="icon-btn" id="modalClose" aria-label="Kapat">Kapat</button></div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+  <div class="sepet-bar" id="sepetBar" hidden><span id="sepetBarMetin"></span><a class="btn primary" href="#/sepet">Sepete git</a></div>
+  <div class="toasts" id="toasts"></div>
+
+  <script src="js/common.js"></script>
+  <script src="js/menukart.js"></script>
+  <script src="js/musteri.js"></script>
+</body>
+</html>
