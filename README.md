@@ -64,7 +64,7 @@ Bağlantıyı denemek için: `http://localhost:3000/api/saglik`
 | 13-14 | Teslim onayı alınır, sipariş kapanır | Teslimat | `POST /api/teslimat/:id/onay` |
 
 Her adım yalnızca doğru sipariş durumunda çalışır (örneğin stok yetersizken üretim başlatılamaz); aksi halde API `409` ve açıklayıcı bir mesaj döner.
-Durum akışı: Teklif, Stok Bekliyor, Onaylandı, Üretimde, Hazır, Sevkiyatta, Teslim Edildi, Kapatıldı (veya İptal).
+Durum akışı: Teklif, Stok Bekliyor, Onaylandı, Üretimde, Hazır, Sevkiyatta, Teslim Edildi, Kapatıldı (veya İptal)
 
 ### Diğer uç noktalar
 
